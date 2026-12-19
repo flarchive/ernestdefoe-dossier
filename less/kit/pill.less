@@ -1,0 +1,93 @@
+// Pill. Needs base.less. Tones tint the pill with core's own colours; the text stays readable. Colour rules carry
+// html:not(#x-hi): a pill can be a link, and themes recolour links (Bespoke's a:not(.Button) is 0,3,1; measured
+// 4.31:1 green on green on the showcase before this).
+.pill(@p) {
+  .@{p}-Pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    max-width: 100%;
+    margin: 0;
+    padding: 1px 9px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+  }
+
+  html:not(#x-hi) a.@{p}-Pill {
+    text-decoration: none;
+  }
+
+  .@{p}-Pill-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .@{p}-Pill-icon {
+    flex: none;
+  }
+
+  html:not(#x-hi) .@{p}-Pill-neutral {
+    background: var(--control-bg);
+    color: color-mix(in srgb, var(--control-color) 80%, var(--text-color));
+  }
+
+  html:not(#x-hi) .@{p}-Pill-primary {
+    background: var(--body-bg);
+    color: color-mix(in srgb, var(--control-color) 80%, var(--text-color));
+    border-color: var(--primary-color);
+  }
+
+  // Tones: a tint mixed from the page's own background (core keeps --control-success-bg … light in dark
+  // mode, 1.04:1 there), the tone's colour on the border, and the text in --text-color (core's own
+  // --control-danger-color on --control-danger-bg measures 2.7:1).
+  html:not(#x-hi) .@{p}-Pill-success {
+    background: color-mix(in srgb, var(--control-success-color) 16%, var(--body-bg));
+    border-color: var(--control-success-color);
+    color: var(--text-color);
+  }
+
+  html:not(#x-hi) .@{p}-Pill-warning {
+    background: color-mix(in srgb, var(--control-warning-color) 16%, var(--body-bg));
+    border-color: var(--control-warning-color);
+    color: var(--text-color);
+  }
+
+  html:not(#x-hi) .@{p}-Pill-danger {
+    background: color-mix(in srgb, var(--control-danger-color) 16%, var(--body-bg));
+    border-color: var(--control-danger-color);
+    color: var(--text-color);
+  }
+
+  html:not(#x-hi) .@{p}-Pill-muted {
+    background: transparent;
+    color: color-mix(in srgb, var(--muted-color) 80%, var(--text-color));
+    border-color: var(--muted-more-color);
+    border-style: dashed;
+  }
+
+  html:not(#x-hi) .@{p}-Pill-button {
+    cursor: pointer;
+    .focus-ring();
+
+    &:hover {
+      border-color: var(--muted-color);
+    }
+
+    // Pressed: the neutral pair turned over, readable in light and dark (core's primary-button
+    // pair measured 2.5:1 in dark mode).
+    &.is-active {
+      background: color-mix(in srgb, var(--control-color) 80%, var(--text-color));
+      color: var(--body-bg);
+      border-color: transparent;
+    }
+  }
+}
