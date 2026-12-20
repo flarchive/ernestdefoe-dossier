@@ -1,0 +1,71 @@
+// List + ListRow. The title cuts off with an ellipsis; actions never push it off the screen.
+.list(@p) {
+  .@{p}-List {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .@{p}-ListRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 10px 0;
+    color: var(--text-color);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+    border-bottom-color: var(--control-bg);
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  .@{p}-ListRow-lead {
+    flex: none;
+    display: flex;
+    color: color-mix(in srgb, var(--muted-color) 80%, var(--text-color));
+
+    .Avatar {
+      --size: 36px;
+    }
+  }
+
+  .@{p}-ListRow-main {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  html:not(#x-hi) .@{p}-ListRow-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--text-color);
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .@{p}-ListRow-meta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13px;
+    color: color-mix(in srgb, var(--muted-color) 80%, var(--text-color));
+  }
+
+  .@{p}-ListRow-actions {
+    flex: none;
+    display: flex;
+    gap: 4px;
+  }
+}

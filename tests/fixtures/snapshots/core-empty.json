@@ -1,0 +1,5 @@
+{
+    "guest": "{\"data\":{\"userId\":\"4\",\"canEdit\":false,\"about\":null,\"timeline\":[],\"skills\":[],\"languages\":[],\"certificates\":[],\"links\":[],\"openTo\":[],\"projects\":null,\"series\":null,\"builds\":null}}",
+    "user 3": "{\"data\":{\"userId\":\"4\",\"canEdit\":false,\"about\":null,\"timeline\":[],\"skills\":[],\"languages\":[],\"certificates\":[],\"links\":[],\"openTo\":[],\"projects\":null,\"series\":null,\"builds\":null}}",
+    "user 1": "{\"data\":{\"userId\":\"4\",\"canEdit\":true,\"about\":null,\"timeline\":[],\"skills\":[],\"languages\":[],\"certificates\":[],\"links\":[],\"openTo\":[],\"projects\":null,\"series\":null,\"builds\":null,\"visibility\":{\"about\":\"everyone\",\"timeline\":\"everyone\",\"skills\":\"everyone\",\"languages\":\"everyone\",\"projects\":\"everyone\",\"series\":\"everyone\",\"builds\":\"everyone\",\"certificates\":\"everyone\",\"links\":\"everyone\",\"open_to\":\"everyone\"},\"earnedSkills\":[]}}"
+}

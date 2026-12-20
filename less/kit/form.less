@@ -1,0 +1,55 @@
+// FormRow: on top of core's .Form-group, which themes already style. Adds the error line and makes
+// the control take the full width on a phone.
+.form(@p) {
+  // Core's .Form-group is a flex column that does not stretch its children: without this the control's
+  // box shrinks to its content (a 205px input on a 390px phone).
+  .@{p}-FormRow-control {
+    align-self: stretch;
+    min-width: 0;
+
+    .phone({
+      .FormControl,
+      .Select,
+      select {
+        width: 100%;
+        max-width: 100%;
+      }
+    });
+
+    // A select's chosen option ends in an ellipsis, clear of the chevron, instead of running under it (a long
+    // option was cut mid-word at 390). Core's Select draws its caret in the last 30px.
+    select,
+    .Select select {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      padding-inline-end: 30px;
+    }
+
+    .Select {
+      display: block;
+      width: 100%;
+
+      select {
+        width: 100%;
+      }
+    }
+  }
+
+  // Core's .helpText is its muted colour, 4.22:1 on white with core's default palette.
+  .@{p}-FormRow .helpText {
+    color: color-mix(in srgb, var(--muted-color) 80%, var(--text-color));
+  }
+
+  .@{p}-FormRow.has-error .FormControl {
+    border-color: var(--validation-error-color, var(--control-danger-bg));
+  }
+
+  .@{p}-FormRow-error {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    // Core's validation red is 4.49:1 on white: pulled 25% toward the text colour it passes in light and dark, core's default palette included (85% measured 4.49 in dark).
+    color: color-mix(in srgb, var(--validation-error-color, var(--control-danger-color)) 75%, var(--text-color));
+  }
+}

@@ -1,0 +1,79 @@
+// What shows on every page: custom fields beside a member's name on their posts, on their card and on
+// the sign-up form. Colours from Flarum's CSS properties only; link rules beat themes' (html:not(#x-hi)).
+
+.Post-header .item-dossier {
+  min-width: 0;
+}
+
+.DossierPostFields {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  vertical-align: middle;
+}
+
+html:not(#x-hi) .DossierPostField {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 24ch;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--control-bg);
+  background: var(--body-bg);
+  color: var(--text-color);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  .icon {
+    color: var(--primary-color);
+  }
+}
+
+// A phone shows the first chip only.
+// (as specific as the rule above, which themes must not beat).
+@media @phone {
+  html:not(#x-hi) .DossierPostField + .DossierPostField {
+    display: none;
+  }
+}
+
+.UserCard-dossierField {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: inherit;
+}
+
+.UserCard-dossierFieldName {
+  opacity: 0.85;
+  font-weight: 400;
+
+  &::after {
+    content: ":";
+  }
+}
+
+.DossierSignup-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  text-align: start;
+}
+
+.DossierSignup-field .helpText {
+  text-align: start;
+}
+
+// A select on the sign-up form is as wide as core's inputs above it.
+.DossierSignup-field .Select {
+  display: block;
+  width: 100%;
+}

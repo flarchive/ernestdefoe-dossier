@@ -1,0 +1,450 @@
+ernestdefoe-dossier:
+  api:
+    required: Fill this in.
+    invalid: This is not valid.
+    too_long: "Keep this under {max} characters."
+    pattern_invalid: "This pattern doesn't work. Write it without slashes, at most {max} characters."
+    pattern_slow: This pattern can take too long to check some answers. Simplify it (avoid repeats inside repeats, like (a+)+).
+    pattern_unchecked: This answer couldn't be checked. Try a shorter one.
+    pattern_mismatch: This doesn't have the format this field asks for.
+    options_required: Add at least one option.
+    not_a_number: Enter a number.
+    whole_number: Enter a whole number.
+    out_of_range: "Enter a number from {min} to {max}."
+    invalid_option: Pick from the list.
+    picks: "Pick from {min} to {max}."
+    invalid_date: Enter a valid date.
+    url_domain: "Use a link on {domains}."
+    unknown_field: This field doesn't exist.
+    key_taken: Another field already uses this key.
+    key_locked: The key and type can't change once members have answered.
+    missing_fields: "Finish your profile before posting: {fields}."
+    required_field: "Fill in {name}."
+    layout_invalid: This layout couldn't be read.
+    layout_card_max: "A user card shows at most {max} fields."
+    layout_post_max: "A post header shows at most {max} fields."
+    layout_card_type: "{name} doesn't fit on a user card."
+    layout_post_type: "{name} doesn't fit in a post header."
+    invalid_order: This order doesn't match the dossier's sections.
+    too_many: "Pick at most {max}."
+    invalid_month: Pick a month and a year.
+    end_before_start: The end comes before the start.
+    invalid_kind: Pick a type.
+    invalid_level: Pick a level.
+    invalid_percent: Enter a number from 0 to 100.
+    invalid_url: "Enter a web address that starts with https:// or http://."
+    invalid_visibility: Pick who can see this.
+    invalid_section: This section does not exist.
+    too_many_entries: "A section holds at most {max} entries."
+    invalid_skill: Pick a skill from the list.
+    invalid_category: Pick a category from the list.
+    duplicate_skill: This skill is already on the dossier.
+    custom_skills_off: Pick a skill from the list.
+    skill_exists: A skill with this name is already in the catalogue.
+  lib:
+    gdpr:
+      export: "Dossier: the member's profile, timeline, skills, languages, certificates (with their pictures) and links."
+      erase: "Dossier: the member's whole dossier and certificate pictures are deleted."
+    open_to:
+      collaboration: Collaboration
+      mentoring: Mentoring
+      freelance: Freelance work
+      jobs: Job offers
+  forum:
+    nav: Dossier
+    page:
+      unavailable: This dossier isn't available.
+      empty: Nothing here yet.
+      edit: Edit dossier
+      done: Done
+      edit_hint: Choose who can see each section, and add, change or reorder what's in it.
+      cta_title: Fill in your dossier
+      cta_title_other: This dossier is empty
+      cta_text: Show what you do, where you've worked and studied, your skills and languages, and how people can reach you. You choose who sees each part.
+      cta_button: Get started
+      section_empty: Nothing here yet.
+      move_section_up: Move this section up
+      move_section_down: Move this section down
+      add: Add
+      edit_section: Edit
+      edit_entry: Edit
+      move_up: Move up
+      move_down: Move down
+      delete_entry: Delete
+      delete_confirm: Delete this entry?
+    sections:
+      about: About
+      timeline: Experience and education
+      skills: Skills
+      languages: Languages
+      projects: Projects
+      series: "{noun, select, novel {Novels} story {Stories} book {Books} other {Series}}"
+      builds: Finished builds
+      certificates: Certificates and achievements
+      links: Links
+      open_to: Open to
+      fields: Profile
+    fields:
+      modal_title: Your profile
+      required: (required)
+      none_picked: Not set
+      optional: (optional)
+      directory_filter: Profile fields
+      directory_filter_active: "{count, plural, one {Profile fields (#)} other {Profile fields (#)}}"
+      directory_clear: Clear profile filters
+      directory_yes: "Yes"
+      directory_at_least: "{number} or more"
+      narrow_for: "Who can see your {name}"
+      pattern_mismatch: This doesn't have the format this field asks for.
+      levels:
+        everyone: Everyone
+        members: Members
+        staff: Staff only
+        owner: Only me
+      nudge_title: Finish your profile
+      nudge_text: "Still to fill in: {fields}."
+      nudge_button: Fill it in
+    visibility:
+      label: Who can see this
+      label_for: "Who can see {section}"
+      everyone: Everyone
+      members: Members
+      private: Only me
+    about:
+      headline: Headline
+      role: Current role
+      bio: About me
+      specializations: Specializations
+      interests: Interests
+    timeline:
+      kinds:
+        work: Work
+        education: Education
+      present: Present
+      years: "{count, plural, one {# year} other {# years}}"
+      months: "{count, plural, one {# month} other {# months}}"
+    skills:
+      other: Other
+      verified: Verified
+      verified_by: "Verified: earned in {courses}"
+    languages:
+      native: Native
+      levels:
+        a1: Beginner
+        a2: Elementary
+        b1: Intermediate
+        b2: Upper intermediate
+        c1: Advanced
+        c2: Proficient
+        native: Native speaker
+    projects:
+      none: Projects the member publishes on the Projects tab show up here.
+      all: All projects
+    series:
+      none: "{noun, select, novel {Novels} story {Stories} book {Books} other {Series}} the member writes show up here."
+      all: "{noun, select, novel {All novels} story {All stories} book {All books} other {All series}}"
+      chapters: "{count, plural, one {# chapter} other {# chapters}}"
+      complete: Complete
+    builds:
+      none: Builds the member finishes in their Garage show up here.
+      all: See all on Garage
+      finished: "Finished {date}"
+      pin: Pin builds
+      pinned: Pinned
+      team: Team
+      role: "{role} · Team"
+    certificates:
+      verify: Verify
+      picture_of: "Picture of {title}"
+      from_course: Course certificate
+      hidden: Hidden from your dossier
+      hide: Hide
+      show: Show
+      hide_from: "Hide {title} from your dossier"
+      show_on: "Show {title} on your dossier"
+    links:
+      kinds:
+        website: Website
+        linkedin: LinkedIn
+        github: GitHub
+        gitlab: GitLab
+        x: X
+        mastodon: Mastodon
+        custom: Other link
+    modals:
+      save: Save
+      month: Month
+      year: Year
+      about:
+        title: About
+        headline_placeholder: Full-stack developer · PHP and Laravel · Open-source contributor
+        headline_help: One line, shown under your name on your dossier.
+        role_placeholder: Senior backend developer at Example Software
+        bio_help: Plain text. Line breaks are kept.
+        specializations_placeholder: APIs, databases, performance
+        interests_placeholder: Open source, accessibility, teaching
+        list_help: Separate them with commas.
+      open_to:
+        title: Open to
+        help: Let people know what you'd welcome.
+      pins:
+        title: Pin builds
+        help: "Pick up to {max, plural, one {# build} other {# builds}} to show first. The rest follow, newest finished first."
+        order: Order
+        none: Nothing pinned. Your newest finished builds show first.
+        move_up: "Move {title} up"
+        move_down: "Move {title} down"
+      timeline:
+        add: Add to your timeline
+        edit: Edit timeline entry
+        kind: Type
+        title_label: Job title
+        title_placeholder: Senior backend developer
+        degree: Degree or course
+        degree_placeholder: Bachelor's degree in computer science
+        organization: Company or organization
+        school: School or university
+        location: City and country
+        location_placeholder: Berlin, Germany
+        start: Start
+        end: End
+        ongoing: I work here now
+        ongoing_education: I study here now
+        description: Description
+      languages:
+        add: Add a language
+        edit: Edit language
+        name: Language
+        name_placeholder: English
+        level: Level
+        percent: Percent (optional)
+        percent_help: Draws a bar beside the level.
+      certificates:
+        add: Add a certificate
+        edit: Edit certificate
+        title_label: Title
+        title_placeholder: AWS Certified Developer
+        issuer: Issued by
+        issued: Issued
+        url: Verification link
+        url_help: An https:// address where others can check it.
+        image: Picture
+        image_help: JPEG, PNG or WebP, up to 4 MB. It is converted to WebP.
+        remove_image: Remove picture
+      links:
+        add: Add a link
+        edit: Edit link
+        kind: Type
+        url: Address
+        label: Name
+        label_help: Leave it empty to show the site's name.
+        visibility: Who can see it
+        visibility_help: A link is never shown more widely than its section.
+      skills:
+        add: Add a skill
+        edit: Edit skill
+        skill: Skill
+        pick: Pick a skill
+        new_option: Not listed? Add your own…
+        name: Skill name
+        name_help: An admin may add it to the list for everyone.
+        category: Category
+        level: Level
+        level_percent: Level in percent
+        earned: Earned in your courses
+        verified_option: "{name} (verified)"
+  admin:
+    save: Save
+    saved: Saved
+    settings:
+      default_tab_label: Open profiles on Dossier
+      default_tab_help: A member's profile opens on their dossier when it has something to show. Their posts move to /u/username/posts.
+      custom_skills_label: Members can add their own skills
+      custom_skills_help: Skills that aren't in the catalogue show up below, for you to add to the catalogue or remove.
+      pinned_builds_label: Pinned builds
+      pinned_builds_help: With Garage, members can pin up to this many finished builds to show first on their dossier (6 at most). 0 turns pinning off.
+    permissions:
+      view: View dossiers
+      have: Have a dossier
+      edit_any: Edit any dossier
+      see_staff_fields: See staff-only profile fields
+    fields:
+      heading: Profile fields
+      help: Fields every member can fill in on their dossier, in the order shown here. Each one can be shown to everyone, to members, to staff or only to the member.
+      new: New field
+      empty_title: No profile fields yet
+      empty_text: Add a gamertag, a platform, a rank, a channel link or anything else your members should be able to show.
+      edit: "Edit {name}"
+      delete: "Delete {name}"
+      move_up: "Move {name} up"
+      move_down: "Move {name} down"
+      delete_confirm: "Delete the field {name}?"
+      delete_confirm_answers: "Delete the field {name}? {count, plural, one {# member's answer is} other {# members' answers are}} deleted with it, and can't be brought back."
+      answers: "{count, plural, =0 {no answers yet} one {# answer} other {# answers}}"
+      staff_edit: filled in by staff
+      groups_only: "{count, plural, one {one group only} other {# groups only}}"
+      required_nudge: nudged
+      required_posting: needed before posting
+      types:
+        text: Text
+        textarea: Long text
+        number: Number
+        dropdown: Dropdown
+        multi: Multi-select
+        checkbox: Checkbox
+        date: Date
+        url: Link
+      levels:
+        everyone: Everyone
+        members: Members
+        staff: Staff
+        owner: Only the member
+      modal:
+        new_title: New profile field
+        edit_title: "Edit {name}"
+        type: Type
+        type_locked: Members have answered this field, so its type and key can't change.
+        name: Name
+        key: Key
+        key_help: Lowercase letters, numbers and _, starting with a letter. Fixed once members answer.
+        help: Help text
+        icon: Icon
+        icon_help: A Font Awesome class, such as fas fa-gamepad.
+        visibility: Who can see it
+        visibility_help: Staff means anyone with "See staff-only profile fields". Whoever can edit any dossier sees every field.
+        required: Required
+        required_options:
+          none: Not required
+          nudge: Remind the member
+          posting: Needed before posting
+        required_help_none: Members can leave it empty.
+        required_help_nudge: Members see "Finish your profile" on their dossier until they fill it in.
+        required_help_posting: Members can't start a discussion or reply until they fill it in.
+        edit_by: Who fills it in
+        edit_by_options:
+          owner: The member
+          staff: Staff only
+        narrow: Member's choice
+        narrow_label: Members may show their answer to fewer people
+        groups: Only for these groups
+        groups_help: Leave all unticked to give the field to every member.
+        max_length: Longest answer (characters)
+        prefix: Shown before the answer
+        placeholder: Placeholder
+        pattern: Pattern (regular expression)
+        pattern_help: "Optional. Written without slashes, for example ^[A-Za-z0-9_]'{'3,16'}'$. Patterns that could take too long to check are refused when you save."
+        pattern_message: Message when an answer doesn't match
+        try_it: Try it
+        tester_idle: Type an answer to test the pattern.
+        tester_match: Matches
+        tester_miss: Doesn't match
+        tester_invalid: This pattern doesn't work yet.
+        markdown_help: "Members can use **bold**, *italic*, links and lists. Nothing else is formatted."
+        min: Lowest
+        max: Highest
+        decimals: Decimal places
+        unit: Unit
+        options: Options
+        options_help: Renaming an option keeps the answers that picked it.
+        option_label: "Option {number}"
+        option_up: Move up
+        option_remove: Remove option
+        option_add: Add option
+        min_picks: Fewest picks
+        max_picks: Most picks
+        checkbox_label: Text shown when ticked
+        checkbox_help: Leave empty to show the field's name.
+        month: Precision
+        month_label: Month and year only
+        earliest: Earliest date
+        latest: Latest date
+        domains: Allowed sites
+        domains_help: Separate with commas. Leave empty to allow any https:// link.
+        save: Save field
+        signup: Sign-up form
+        signup_label: Ask for it when someone signs up
+        signup_help: Not for fields only staff fill in or fields limited to groups (a new member has no groups yet).
+        searchable: Finding members
+        searchable_label: Members can be found by it
+        searchable_help: Dropdowns, multi-selects, numbers and checkboxes only. Only answers the searcher may see are found.
+    layout:
+      heading: Profile layout
+      help: Arrange the dossier. Move items with the arrows or by dragging them; the sidebar sits beside the main column on wide screens and after it on phones.
+      save: Save layout
+      saved: The layout is saved.
+      zone_main: Main column
+      zone_sidebar: Sidebar
+      zone_empty: Nothing here yet.
+      zone_card: User card
+      zone_card_help: Shown on the member's card on their profile.
+      zone_post: Post header
+      zone_post_help: Shown beside the member's name on their posts. Phones show the first one only.
+      count: "{count} of {max}"
+      add_card: Add a field to the card
+      add_post: Add a field to the post header
+      add_section: Add a section
+      new_section: "Section {number}"
+      section_title: Section name
+      section_fields: "Fields in {title}"
+      no_free_fields: Every field already has a place.
+      place_field: Place a field on its own
+      kind_module: Built in
+      kind_field: One field
+      kind_section: "{count, plural, =0 {Section, no fields yet} one {Section, # field} other {Section, # fields}}"
+      move_up: "Move {name} up"
+      move_down: "Move {name} down"
+      to_sidebar: To sidebar
+      to_main: To main column
+      hide: "Hide {name}"
+      show: "Show {name}"
+      remove: "Remove {name}"
+      hidden: Hidden
+      hidden_help: Hidden everywhere. Their data is kept, so showing them again brings it all back.
+      member_reorder: Members may reorder their own main column
+      member_reorder_help: Off, every dossier follows this layout. On, members can move their main column's sections up and down.
+      modules:
+        about: About
+        timeline: Experience and education
+        skills: Skills
+        languages: Languages
+        projects: Projects
+        series: Series
+        builds: Finished builds
+        certificates: Certificates and achievements
+        links: Links
+        open_to: Open to
+        fields: Profile (custom fields not placed elsewhere)
+    open_to:
+      heading: Open to
+      help: The chips members can pick to say what they're open to. Leave a built-in one's name empty to use the translated name. Removing a chip hides it on every dossier.
+      label: Name
+      add: Add a chip
+      remove: Remove
+    catalogue:
+      heading: Skill catalogue
+      help: The skills members pick from, by category.
+      new_category: New category
+      add_category: Add category
+      category_name: Category name
+      no_category: No category
+      move_up: Move up
+      move_down: Move down
+      delete_category: Delete category
+      delete_category_confirm: "Delete the category {name}? Its skills stay, without a category."
+      new_skill: New skill
+      new_skill_in: "New skill in {category}"
+      add_skill: Add skill
+      uses: "{count, plural, one {# dossier} other {# dossiers}}"
+      delete_skill: "Remove {name}"
+      delete_skill_confirm: "Remove {name} from the catalogue?"
+      delete_skill_used: "Remove {name}? It is also removed from {count, plural, one {# dossier} other {# dossiers}}."
+    pending:
+      heading: Skills members added
+      help: Skills members typed in themselves. Add them to the catalogue so everyone can pick them, or remove them.
+      skill: Skill
+      uses: Used on
+      category: Category
+      actions: Actions
+      promote: Add to catalogue
+      delete: Remove
+      none: No skills are waiting.
